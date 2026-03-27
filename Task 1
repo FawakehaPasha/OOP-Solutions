@@ -1,0 +1,152 @@
+#include <iostream>
+using namespace std;
+
+
+class Hero {
+public:
+    string name, type;
+    int health, exp;
+    double power;
+
+    Hero(string n, string t, int h, double p, int e) {
+        name = n;
+        type = t;
+        health = h;
+        power = p;
+        exp = e;
+    }
+
+    // Common function (same for all heroes)
+    void message() {
+        cout << "\n=== Fantasy Battle Game ===\n";
+    }
+
+    // Virtual functions (different for each hero)
+    virtual double attack() = 0;
+    virtual double defend() = 0;
+
+    // Display basic info
+    void show() {
+        cout << "\nName: " << name;
+        cout << "\nType: " << type;
+        cout << "\nHealth: " << health;
+        cout << "\nPower: " << power;
+        cout << "\nExperience: " << exp << endl;
+    }
+};
+
+
+class Warrior : public Hero {
+public:
+    string weapon;
+    double armor, rage;
+
+    Warrior(string n, int h, double p, int e,
+            string w, double a, double r)
+        : Hero(n, "Warrior", h, p, e) {
+        weapon = w;
+        armor = a;
+        rage = r;
+    }
+
+    double attack() {
+        return power + rage;   // physical attack
+    }
+
+    double defend() {
+        return armor;          // armor defense
+    }
+};
+
+
+class Mage : public Hero {
+public:
+    string spell;
+    double mana, multi;
+
+    Mage(string n, int h, double p, int e,
+         string s, double m, double mul)
+        : Hero(n, "Mage", h, p, e) {
+        spell = s;
+        mana = m;
+        multi = mul;
+    }
+
+    double attack() {
+        return power * multi;  // magic attack
+    }
+
+    double defend() {
+        return mana;           // magic shield
+    }
+};
+
+
+class Archer : public Hero {
+public:
+    string bow;
+    int arrows;
+    double acc;
+
+    Archer(string n, int h, double p, int e,
+           string b, int ar, double ac)
+        : Hero(n, "Archer", h, p, e) {
+        bow = b;
+        arrows = ar;
+        acc = ac;
+    }
+
+    double attack() {
+        return power * acc;    // precision attack
+    }
+
+    double defend() {
+        return acc * 10;       // agility defense
+    }
+};
+
+int main() {
+
+
+    Warrior w("Abdul Jaleel Shissha", 100, 50, 20, "Sword", 30, 20);
+    Mage m("Tamtame Khan", 80, 40, 30, "Fire", 60, 2);
+    Archer a("Ismail Ahmed Kanabawi", 90, 45, 25, "Bow", 30, 1.5);
+
+    w.message();
+
+   
+    cout << "\n--- Warrior ---";
+    w.show();
+    double wAtk = w.attack();
+    double wDef = w.defend();
+    cout << "Attack: " << wAtk;
+    cout << "\nDefense: " << wDef << endl;
+
+    
+    cout << "\n--- Mage ---";
+    m.show();
+    double mAtk = m.attack();
+    double mDef = m.defend();
+    cout << "Attack: " << mAtk;
+    cout << "\nDefense: " << mDef << endl;
+
+    
+    cout << "\n--- Archer ---";
+    a.show();
+    double aAtk = a.attack();
+    double aDef = a.defend();
+    cout << "Attack: " << aAtk;
+    cout << "\nDefense: " << aDef << endl;
+
+   
+    cout << "\n=== Summary ===\n";
+
+    if (wAtk > mAtk && wAtk > aAtk)
+        cout << "Warrior has highest attack\n";
+    else if (mAtk > aAtk)
+        cout << "Mage has highest attack\n";
+    else
+        cout << "Archer has highest attack\n";
+
+    return 0;
+}
